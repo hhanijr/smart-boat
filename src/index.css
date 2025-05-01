@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: rgba(31, 38, 135, 0.37);
+  }
+
+  body {
+    @apply bg-gradient-to-br from-gray-50 to-gray-100 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 min-h-screen font-sans antialiased text-gray-900 dark:text-gray-100;
+  }
+
+  input, textarea, select {
+    @apply bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600;
+  }
+
+  label {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+
+  ::selection {
+    @apply bg-primary-500/20 text-primary-900 dark:text-primary-100;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500/20 dark:focus:ring-primary-400/20 focus:border-primary-500 dark:focus:border-primary-400 text-gray-900 dark:text-gray-100 transition-all;
+  }
+
+  .glass-button {
+    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 transition-all duration-300;
+  }
+
+  .glass-select {
+    @apply glass-input appearance-none pr-10 relative;
+  }
+
+  .glass-select-icon {
+    @apply absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none text-gray-500 dark:text-gray-400;
+  }
+
+  .glass-checkbox {
+    @apply h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-primary-600 dark:text-primary-400 focus:ring-2 focus:ring-primary-500/20 dark:focus:ring-primary-400/20 focus:ring-offset-0 transition-all;
+  }
+
+  .glass-radio {
+    @apply h-5 w-5 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-primary-600 dark:text-primary-400 focus:ring-2 focus:ring-primary-500/20 dark:focus:ring-primary-400/20 focus:ring-offset-0 transition-all;
+  }
+
+  .glass-switch {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:focus:ring-primary-400/20;
+  }
+
+  .glass-switch-slider {
+    @apply inline-block h-4 w-4 transform rounded-full bg-gray-500 dark:bg-gray-400 shadow-lg ring-0 transition duration-200 ease-in-out;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-ocean-600 to-primary-600 dark:from-primary-400 dark:via-ocean-400 dark:to-primary-400 animate-gradient bg-[length:200%_auto];
+  }
+
+  .neo-button {
+    @apply px-6 py-3 rounded-xl bg-white dark:bg-gray-800 shadow-neo dark:shadow-neo-dark hover:shadow-neo-inset dark:hover:shadow-neo-dark-inset transition-all duration-300;
+  }
+
+  .neo-card {
+    @apply p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-neo dark:shadow-neo-dark;
+  }
+
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::after {
+    @apply absolute inset-0 transform translate-x-full bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-700 to-transparent animate-shimmer content-[''];
+  }
+
+  .aurora-bg {
+    @apply relative overflow-hidden;
+  }
+
+  .aurora-bg::before {
+    @apply absolute inset-0 bg-aurora opacity-10 animate-aurora content-[''];
+    filter: blur(100px);
+  }
+
+  .glass-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-700 to-transparent my-4;
+  }
+
+  .glass-scrollbar {
+    @apply scrollbar-thin scrollbar-track-gray-100 dark:scrollbar-track-gray-800 scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600;
+  }
+
+  .morph-blob {
+    @apply absolute bg-gradient-to-r from-primary-500/30 to-ocean-500/30 dark:from-primary-400/30 dark:to-ocean-400/30 animate-morph blur-3xl;
+  }
+
+  .futuristic-card {
+    @apply relative overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 176, 255, 0.5);
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <style>
+        #messages {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Test</h1>
+    <div id="messages"></div>
+    <button onclick="sendMessage()">Send Test Message</button>
+    <script>
+        const socket = io('http://localhost:5000', {
+            transports: ['websocket', 'polling'],
+            path: '/socket.io',
+            reconnection: true,
+            reconnectionAttempts: 5,
+            reconnectionDelay: 1000,
+            withCredentials: true,
+            extraHeaders: {
+                'Access-Control-Allow-Origin': 'http://localhost:5178',
+                'Access-Control-Allow-Credentials': 'true'
+            }
+        });
+
+        function logMessage(message, type = 'info') {
+            const messagesDiv = document.getElementById('messages');
+            const p = document.createElement('p');
+            p.className = type;
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            messagesDiv.appendChild(p);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        socket.on('connect', () => {
+            console.log('Connected to server');
+            logMessage('Connected to server', 'success');
+            
+            // Join chat
+            socket.emit('join_chat', { username: 'Test User' });
+        });
+
+        socket.on('boat_update', (data) => {
+            console.log('Boat update:', data);
+            logMessage(`Boat update: ${JSON.stringify(data)}`);
+        });
+
+        socket.on('message', (data) => {
+            console.log('Message:', data);
+            logMessage(`${data.user}: ${data.text}`);
+        });
+
+        socket.on('error', (error) => {
+            console.error('Error:', error);
+            logMessage(`Error: ${error.message}`, 'error');
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected from server');
+            logMessage('Disconnected from server', 'error');
+        });
+
+        socket.on('connect_error', (error) => {
+            console.error('Connection error:', error);
+            logMessage(`Connection error: ${error.message}`, 'error');
+        });
+
+        socket.on('connect_timeout', (timeout) => {
+            console.error('Connection timeout:', timeout);
+            logMessage('Connection timeout', 'error');
+        });
+
+        socket.on('reconnect_attempt', (attemptNumber) => {
+            console.log('Reconnection attempt:', attemptNumber);
+            logMessage(`Reconnection attempt ${attemptNumber}`, 'info');
+        });
+
+        socket.on('reconnect_failed', () => {
+            console.error('Failed to reconnect');
+            logMessage('Failed to reconnect', 'error');
+        });
+
+        function sendMessage() {
+            socket.emit('send_message', {
+                username: 'Test User',
+                message: 'This is a test message'
+            });
+        }
+    </script>
+</body>
+</html> 

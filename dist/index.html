@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/boat-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Smart Eco Boat - Cleaning our oceans and saving marine life" />
+    <meta name="keywords" content="smart boat, eco-friendly, ocean cleanup, marine conservation" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="" />
+    <title>EcoBoat - Smart Ocean Cleanup</title>
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+    <script type="module" crossorigin src="/smart-boat/assets/js/main-B8ubD5fE.js"></script>
+    <link rel="modulepreload" crossorigin href="/smart-boat/assets/js/react-vendor-BFL8LH9h.js">
+    <link rel="modulepreload" crossorigin href="/smart-boat/assets/js/i18n-vendor-CgxmzfGU.js">
+    <link rel="stylesheet" crossorigin href="/smart-boat/assets/css/main-BG--GLjV.css">
+  <link rel="manifest" href="/smart-boat/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/smart-boat/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
